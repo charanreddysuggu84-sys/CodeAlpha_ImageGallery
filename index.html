@@ -1,0 +1,292 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Image Gallery | Charan Reddy</title>
+
+  <!-- Google Fonts: Playfair Display (editorial) + DM Mono (technical) -->
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=DM+Mono:wght@300;400;500&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet"/>
+
+  <!-- Font Awesome for arrow icons in lightbox -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"/>
+
+  <link rel="stylesheet" href="style.css"/>
+</head>
+<body>
+
+  <!-- ========== HEADER ========== -->
+  <header class="site-header">
+    <div class="header-inner">
+      <div class="header-left">
+        <span class="header-tag">// internship project</span>
+        <h1 class="header-title">Image<br/><em>Gallery</em></h1>
+      </div>
+      <div class="header-right">
+        <p class="header-desc">
+          A responsive, filterable image gallery with lightbox viewer.<br/>
+          Built with HTML · CSS · JavaScript
+        </p>
+        <p class="header-credit">Suggu V S S Charan Reddy · LBRCE · CSE</p>
+      </div>
+    </div>
+    <!-- Decorative line -->
+    <div class="header-line"></div>
+  </header>
+
+  <!-- ========== MAIN CONTENT ========== -->
+  <main class="main-content">
+
+    <!-- ---- FILTER BUTTONS ---- -->
+    <!-- Each button has a data-filter attribute matching the image category -->
+    <div class="filter-bar">
+      <button class="filter-btn active" data-filter="all">All</button>
+      <button class="filter-btn" data-filter="nature">Nature</button>
+      <button class="filter-btn" data-filter="city">City</button>
+      <button class="filter-btn" data-filter="architecture">Architecture</button>
+      <button class="filter-btn" data-filter="abstract">Abstract</button>
+
+      <!-- Live count shown on right -->
+      <span class="gallery-count" id="gallery-count">12 photos</span>
+    </div>
+
+    <!-- ---- IMAGE GALLERY GRID ---- -->
+    <!--
+      Each card has:
+        data-category  → for filter buttons
+        data-index     → for lightbox navigation
+        data-title     → caption shown in lightbox
+    -->
+    <div class="gallery-grid" id="gallery-grid">
+
+      <!-- NATURE images -->
+      <div class="gallery-card" data-category="nature" data-index="0" data-title="Mountain Sunrise">
+        <div class="card-img-wrap">
+          <img src="https://picsum.photos/seed/nature1/600/400" alt="Mountain Sunrise" loading="lazy"/>
+          <div class="card-overlay">
+            <div class="overlay-inner">
+              <span class="overlay-icon"><i class="fas fa-expand"></i></span>
+              <p class="overlay-title">Mountain Sunrise</p>
+              <span class="overlay-cat">Nature</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="gallery-card" data-category="nature" data-index="1" data-title="Forest Path">
+        <div class="card-img-wrap">
+          <img src="https://picsum.photos/seed/nature2/600/400" alt="Forest Path" loading="lazy"/>
+          <div class="card-overlay">
+            <div class="overlay-inner">
+              <span class="overlay-icon"><i class="fas fa-expand"></i></span>
+              <p class="overlay-title">Forest Path</p>
+              <span class="overlay-cat">Nature</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="gallery-card" data-category="nature" data-index="2" data-title="Ocean Horizon">
+        <div class="card-img-wrap">
+          <img src="https://picsum.photos/seed/nature3/600/400" alt="Ocean Horizon" loading="lazy"/>
+          <div class="card-overlay">
+            <div class="overlay-inner">
+              <span class="overlay-icon"><i class="fas fa-expand"></i></span>
+              <p class="overlay-title">Ocean Horizon</p>
+              <span class="overlay-cat">Nature</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- CITY images -->
+      <div class="gallery-card" data-category="city" data-index="3" data-title="Night Street">
+        <div class="card-img-wrap">
+          <img src="https://picsum.photos/seed/city1/600/400" alt="Night Street" loading="lazy"/>
+          <div class="card-overlay">
+            <div class="overlay-inner">
+              <span class="overlay-icon"><i class="fas fa-expand"></i></span>
+              <p class="overlay-title">Night Street</p>
+              <span class="overlay-cat">City</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="gallery-card" data-category="city" data-index="4" data-title="Skyline Dusk">
+        <div class="card-img-wrap">
+          <img src="https://picsum.photos/seed/city2/600/400" alt="Skyline Dusk" loading="lazy"/>
+          <div class="card-overlay">
+            <div class="overlay-inner">
+              <span class="overlay-icon"><i class="fas fa-expand"></i></span>
+              <p class="overlay-title">Skyline Dusk</p>
+              <span class="overlay-cat">City</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="gallery-card" data-category="city" data-index="5" data-title="Busy Junction">
+        <div class="card-img-wrap">
+          <img src="https://picsum.photos/seed/city3/600/400" alt="Busy Junction" loading="lazy"/>
+          <div class="card-overlay">
+            <div class="overlay-inner">
+              <span class="overlay-icon"><i class="fas fa-expand"></i></span>
+              <p class="overlay-title">Busy Junction</p>
+              <span class="overlay-cat">City</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ARCHITECTURE images -->
+      <div class="gallery-card" data-category="architecture" data-index="6" data-title="Glass Tower">
+        <div class="card-img-wrap">
+          <img src="https://picsum.photos/seed/arch1/600/400" alt="Glass Tower" loading="lazy"/>
+          <div class="card-overlay">
+            <div class="overlay-inner">
+              <span class="overlay-icon"><i class="fas fa-expand"></i></span>
+              <p class="overlay-title">Glass Tower</p>
+              <span class="overlay-cat">Architecture</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="gallery-card" data-category="architecture" data-index="7" data-title="Stone Bridge">
+        <div class="card-img-wrap">
+          <img src="https://picsum.photos/seed/arch2/600/400" alt="Stone Bridge" loading="lazy"/>
+          <div class="card-overlay">
+            <div class="overlay-inner">
+              <span class="overlay-icon"><i class="fas fa-expand"></i></span>
+              <p class="overlay-title">Stone Bridge</p>
+              <span class="overlay-cat">Architecture</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="gallery-card" data-category="architecture" data-index="8" data-title="Old Cathedral">
+        <div class="card-img-wrap">
+          <img src="https://picsum.photos/seed/arch3/600/400" alt="Old Cathedral" loading="lazy"/>
+          <div class="card-overlay">
+            <div class="overlay-inner">
+              <span class="overlay-icon"><i class="fas fa-expand"></i></span>
+              <p class="overlay-title">Old Cathedral</p>
+              <span class="overlay-cat">Architecture</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ABSTRACT images -->
+      <div class="gallery-card" data-category="abstract" data-index="9" data-title="Colour Waves">
+        <div class="card-img-wrap">
+          <img src="https://picsum.photos/seed/abstract1/600/400" alt="Colour Waves" loading="lazy"/>
+          <div class="card-overlay">
+            <div class="overlay-inner">
+              <span class="overlay-icon"><i class="fas fa-expand"></i></span>
+              <p class="overlay-title">Colour Waves</p>
+              <span class="overlay-cat">Abstract</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="gallery-card" data-category="abstract" data-index="10" data-title="Geometric Light">
+        <div class="card-img-wrap">
+          <img src="https://picsum.photos/seed/abstract2/600/400" alt="Geometric Light" loading="lazy"/>
+          <div class="card-overlay">
+            <div class="overlay-inner">
+              <span class="overlay-icon"><i class="fas fa-expand"></i></span>
+              <p class="overlay-title">Geometric Light</p>
+              <span class="overlay-cat">Abstract</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="gallery-card" data-category="abstract" data-index="11" data-title="Fluid Forms">
+        <div class="card-img-wrap">
+          <img src="https://picsum.photos/seed/abstract3/600/400" alt="Fluid Forms" loading="lazy"/>
+          <div class="card-overlay">
+            <div class="overlay-inner">
+              <span class="overlay-icon"><i class="fas fa-expand"></i></span>
+              <p class="overlay-title">Fluid Forms</p>
+              <span class="overlay-cat">Abstract</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+    <!-- end .gallery-grid -->
+
+    <!-- "No results" message (hidden by default, shown by JS if needed) -->
+    <div class="no-results" id="no-results">
+      <i class="fas fa-images"></i>
+      <p>No images in this category yet.</p>
+    </div>
+
+  </main>
+
+  <!-- ========== LIGHTBOX POPUP ========== -->
+  <!--
+    This is hidden by default.
+    JS makes it visible when a gallery card is clicked.
+  -->
+  <div class="lightbox" id="lightbox">
+
+    <!-- Dark backdrop — clicking it closes the lightbox -->
+    <div class="lightbox-backdrop" id="lightbox-backdrop"></div>
+
+    <!-- The actual popup box -->
+    <div class="lightbox-box">
+
+      <!-- Close button (top right) -->
+      <button class="lb-close" id="lb-close" title="Close (Esc)">
+        <i class="fas fa-times"></i>
+      </button>
+
+      <!-- Previous image button -->
+      <button class="lb-prev" id="lb-prev" title="Previous (←)">
+        <i class="fas fa-chevron-left"></i>
+      </button>
+
+      <!-- The big image -->
+      <div class="lb-img-wrap">
+        <img src="" alt="" id="lb-img" />
+      </div>
+
+      <!-- Next image button -->
+      <button class="lb-next" id="lb-next" title="Next (→)">
+        <i class="fas fa-chevron-right"></i>
+      </button>
+
+      <!-- Caption bar at bottom -->
+      <div class="lb-caption">
+        <div class="lb-caption-left">
+          <p class="lb-title" id="lb-title">Image Title</p>
+          <span class="lb-category" id="lb-category">Category</span>
+        </div>
+        <div class="lb-caption-right">
+          <!-- Counter like "3 / 12" -->
+          <span class="lb-counter" id="lb-counter">1 / 12</span>
+        </div>
+      </div>
+
+    </div>
+    <!-- end .lightbox-box -->
+
+  </div>
+  <!-- end .lightbox -->
+
+  <!-- ========== FOOTER ========== -->
+  <footer class="site-footer">
+    <p>Image Gallery Project · <strong>Charan Reddy</strong> · LBRCE CSE · 2026</p>
+    <p class="footer-note">Images via <a href="https://picsum.photos" target="_blank">Lorem Picsum</a></p>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
